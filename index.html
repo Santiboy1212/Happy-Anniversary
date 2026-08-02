@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO Bresher - 2do Aniversario</title>
+
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/intro.css">
+    <link rel="stylesheet" href="CSS/scenes.css">
+    <link rel="stylesheet" href="CSS/animation.css">
+</head>
+
+<body>
+
+    <div id="transition-overlay"></div>
+    <div id="video-transition"></div> 
+
+<main>
+
+    <section id="intro" class="scene active">
+
+    <img src="Assets/INTRO/FondoL.jpg"
+         class="intro-bg"
+         alt="Fondo">
+
+    <div class="intro-content">
+
+        <p class="intro-top">
+            producto de
+        </p>
+
+        <img src="Assets/INTRO/LogoL.png"
+             class="lego-logo"
+             alt="LEGO">
+
+        <p class="intro-bottom">
+            producido por @allydecay
+        </p>
+
+    </div>
+
+</section>
+
+
+ <section id="inicio" class="scene">
+
+            <!-- Fondo -->
+            <img src="Assets/INICIO/Fondo2.jpg"
+                 class="inicio-bg"
+                 alt="Fondo">
+
+            <!-- Estrellas -->
+            <img src="Assets/INICIO/FondoDe.png"
+                 class="stars"
+                 alt="Estrellas">
+
+            <!-- Personaje izquierdo -->
+            <img src="Assets/INICIO/Pj1.png"
+                 class="left-character"
+                 alt="Parker">
+
+            <!-- Personaje derecho -->
+            <img src="Assets/INICIO/Pj2.png"
+                 class="right-character"
+                 alt="Ally">
+
+            <!-- Contenido central -->
+            <div class="inicio-content">
+
+                <div class="logo-group">
+
+                    <img src="Assets/INICIO/LogoL2.png"
+                         class="lego-logo-start"
+                         alt="LEGO">
+
+                    <img src="Assets/INICIO/Bresher.png"
+                         class="bresher-logo"
+                         alt="Bresher">
+
+                </div>
+
+                <p class="edition">
+                    EDICIÓN 2do ANIVERSARIO
+                </p>
+
+                <button class="start-btn">
+                    PULSA START
+                </button>
+
+            </div>
+    </section>
+
+    <section id="escena1" class="scene">
+
+    <video
+        id="video1"
+        class="video-scene"
+        preload="auto">
+
+        <source src="Assets/Escena1/Gato1.mp4" type="video/mp4">
+
+    </video>
+
+    <video
+        id="video2"
+        class="video-scene"
+        preload="auto">
+
+        <source src="Assets/Escena1/Gato2.mp4" type="video/mp4">
+
+    </video>
+    <div id="dialogBreak" class="dialog-box">
+
+    <img src="Assets/Escena1/DBreak.png">
+
+    <p id="breakText"></p>
+
+</div>
+
+   <div id="dialogParker" class="dialog-box">
+
+    <img src="Assets/Escena1/DParker.png">
+
+    <p id="parkerText"></p>
+
+</div>
+    </section>
+
+    <section id="escena2" class="scene">
+          <img
+        src="Assets/Escena2/Pfondo.png"
+        class="escena2-bg"
+    >
+    <div id="missionOverlay"></div>
+
+    <div id="missionBox">
+
+        <img src="Assets/Escena2/mision3.png" alt="Misión">
+
+        <p id="missionText"></p>
+<img
+    id="missionBtn"
+    src="Assets/Escena3/Boton.png"
+    alt="Continuar">
+
+    </div>
+
+    <div id="dialogJulio" class="dialog-box">
+
+        <img src="Assets/Escena2/DiaJulio.png">
+
+        <p id="julioText"></p>
+
+    </div>
+    <div id="dialogParker2" class="dialog-box">
+
+    <img src="Assets/Escena2/DiaParker.png">
+
+    <p id="parker2Text"></p>
+
+</div>
+
+</section>
+
+    <section id="escena3" class="scene">
+         <img
+        src="Assets/Escena3/Fcajon.png"
+        class="escena3-bg"
+    >
+    
+   <img
+        id="rana"
+        class="objeto"
+        src="Assets/Escena3/Rana.png"
+        alt="Rana">
+
+    <img
+        id="lata"
+        class="objeto bloqueado"
+        src="Assets/Escena3/Lata.png"
+        alt="Lata">
+
+    <img
+        id="snoopy"
+        class="objeto bloqueado"
+        src="Assets/Escena3/Snoopy.png"
+        alt="Snoopy">
+    
+<div id="ranaPanel">
+
+    <div id="marcoRana">
+
+        <img
+            src="Assets/Escena3/panel_rana1.png"
+            alt="Panel Rana">
+
+        <video
+            id="ranaVideo"
+            src="Assets/Video/neighbourhood.mp4">
+        </video>
+
+    </div>
+
+    <img
+        id="flechaRana"
+        src="Assets/Escena3/Flecha.png"
+        alt="Continuar">
+
+</div>
+<div id="lataPanel">
+
+    <img
+        id="panelLata"
+        src="Assets/Escena3/panel_lata1.png"
+        alt="Panel Lata">
+
+    <div id="libretaContenido">
+
+        <p id="textoCarta">
+Calling you the love of my life does not do justice to how much I love you. My existence has no meaning without you by my side. For the rest of our lives, in the next and in every alternate reality, I will be yours if you let me.
+        </p>
+
+        <img
+            id="fotoCarta"
+            src="Assets/Escena3/Foto.png"
+            alt="Foto">
+
+    </div>
+
+    <img
+        id="flechaLata"
+        src="Assets/Escena3/Flecha.png"
+        alt="Continuar">
+
+</div>
+<div id="snoopyPanel">
+
+    <video
+        id="snoopyVideo"
+        src="Assets/Video/DieWithASmile.mp4">
+    </video>
+
+    <canvas id="scratchCanvas"></canvas>
+
+    <img
+        id="rascaAqui"
+        src="Assets/Escena3/RascaAqui.png"
+        alt="Rasca aquí">
+
+    <img
+        id="flechaSnoopy"
+        src="Assets/Escena3/Boton2.png"
+        alt="Continuar">
+
+    <img
+        id="parkerFinal"
+        src="Assets/Escena3/Parker.png"
+        alt="Parker">
+
+    <p id="parkerFinalText"></p>
+
+</div>
+    </section>
+
+<section id="final" class="scene">
+
+    <video
+        id="videoFinal1"
+        src="Assets/Video/Verdad.mp4">
+    </video>
+
+    <video
+        id="videoFinal2"
+        src="Assets/Video/Verdad2.mp4">
+    </video>
+
+    <video
+        id="videoFinal3"
+        src="Assets/Video/Verdad3.mp4">
+    </video>
+
+    <div id="dialogJulioFinal">
+
+        <img
+            src="Assets/Dialogos/JULIO.png">
+
+        <p id="julioFinalText"></p>
+
+    </div>
+
+</section>
+
+</main>
+    <script src="JS/main.js"></script>
+    <script src="JS/principal.js"></script>
+    <script src="JS/audio.js"></script>
+</body>
+
+</html>

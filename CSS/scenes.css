@@ -1,0 +1,968 @@
+.scene{
+
+    display:none;
+
+    width:100%;
+    height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.scene.active{
+
+    display:flex;
+
+}
+
+/* Intro */
+
+#intro{
+
+    background:black;
+
+}
+
+/* Inicio */
+
+
+#inicio{
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #000;
+}
+
+/* Fondo */
+
+.inicio-bg{
+    position: absolute;
+    inset: 0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    z-index:0;
+}
+
+/* Estrellas */
+
+.stars{
+
+    position:absolute;
+    inset:0;
+
+    width:105%;
+    height:105%;
+
+    object-fit:cover;
+
+    z-index:1;
+
+    pointer-events:none;
+
+    opacity:.95;
+    
+    filter: brightness(1.2);
+
+    animation:
+        starsFloat 16s ease-in-out infinite,
+        starsBlink 4s ease-in-out infinite;
+    
+
+}
+
+/* Personaje izquierdo */
+
+.left-character{
+    position:absolute;
+
+    left:-2%;
+    bottom: -30px;
+
+    height:90vh;
+
+    z-index:2;
+}
+
+/* Personaje derecho */
+
+.right-character{
+    position:absolute;
+
+    right:-10px;
+    bottom:0;
+
+    height:88vh;
+
+    z-index:2;
+}
+
+/* Contenedor del centro */
+
+.inicio-content{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    z-index:3;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+}
+/* Logo LEGO */
+
+.lego-logo-start{
+
+    width:150px;
+    margin-bottom:10px;
+}
+
+/* Bresher */
+
+.bresher-logo{
+
+    width:480px;
+
+    margin-bottom:10px;
+}
+
+/* Texto edición */
+
+.edition{
+
+    color:white;
+
+    font-size:20px;
+
+    font-style:italic;
+
+    letter-spacing:1px;
+
+    margin-top:-10px;
+
+    margin-bottom:45px;
+}
+
+/* Botón */
+
+.start-btn{
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+    
+    margin-top: 5px;
+}
+
+.start-btn:hover{
+
+    transform:scale(1.08);
+
+}
+.logo-group{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:1px;
+
+}
+.video-scene{
+
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:none;
+
+    background:black;
+
+}
+
+.video-scene.active{
+
+    display:block;
+
+}
+.dialog-box{
+    
+    position:absolute;
+
+    left:50%;
+    bottom:35px;
+
+    transform:translateX(-50%);
+
+}
+
+.dialog-box img{
+    display:block;
+    width:750px;
+
+}
+
+.dialog-box p{
+
+    position:absolute;
+
+    inset:35px 40px 30px 40px;
+
+    color:white;
+
+    font-size:24px;
+    font-weight:700;
+
+    line-height:1.3;
+
+    white-space:pre-line;
+
+}
+/* ---------- BREAK ---------- */
+
+#dialogBreak p{
+
+    position:absolute;
+
+    top:90px;
+    left:90px;
+    right:55px;
+
+    color:white;
+
+    font-size:30px;
+    font-weight:700;
+
+    line-height:1.25;
+
+    letter-spacing:.3px;
+
+}
+/* ---------- PARKER ---------- */
+
+#dialogParker p{
+
+    position:absolute;
+
+    top:100px;
+    left:60px;
+    right:130px;
+
+    color:white;
+
+    font-size:28px;
+
+    line-height:1.3;
+
+}
+
+#escena2{
+
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+}
+
+#escena2.active{
+
+    display: block;
+
+}
+.escena2-bg{
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+}
+#missionBox{
+
+    position:absolute;
+
+    top:25px;
+    left:25px;
+
+    opacity:0;
+
+    transform:translateX(-120px);
+
+    transition:none;
+
+    z-index:20;
+
+}
+
+#missionBox.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+    animation:missionEnter 1.5s cubic-bezier(.22,1,.36,1) forwards;
+
+}
+
+#missionBox img{
+
+    display:block;
+
+    width:520px;
+
+}
+
+#missionText{
+
+    position:absolute;
+
+    top:15px;
+    left:55px;
+    right:45px;
+
+    color:white;
+
+    font-size:23px;
+
+    font-family:"Trebuchet MS",sans-serif;
+
+    line-height:1.3;
+
+}
+@keyframes missionEnter{
+
+    0%{
+
+        opacity:0;
+        transform:translateX(-350px) scale(.8);
+
+    }
+
+    50%{
+
+        opacity:1;
+        transform:translateX(25px) scale(1.05);
+
+    }
+
+    70%{
+
+        transform:translateX(-10px) scale(1);
+
+    }
+
+    85%{
+
+        transform:translateX(5px);
+
+    }
+
+    100%{
+
+        opacity:1;
+        transform:translateX(0);
+
+    }
+
+}
+#missionOverlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    opacity:0;
+
+    transition:opacity .45s ease;
+
+    pointer-events:none;
+
+    z-index:15;
+
+}
+
+#missionOverlay.show{
+
+    opacity:1;
+
+}
+#dialogJulio{
+
+    position: absolute;
+
+    top: 320px;
+    left: 880px;
+
+    transform: none;
+
+    z-index: 20;
+
+}
+#dialogJulio img{
+
+    width: 620px;
+
+}
+#dialogJulio p{
+
+    top: 20px;
+    left: 80px;
+    right: 55px;
+
+    font-size: 25px;
+
+    line-height: 1.2;
+
+}
+#dialogParker2{
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 45px;
+
+    transform: translateX(-50%);
+
+    z-index: 20;
+
+
+}
+#dialogParker2 img{
+
+    width: 760px;
+}
+#dialogParker2 p{
+
+    position: absolute;
+
+    top: 120px;
+    left: 95px;
+    right: 80px;
+
+    font-size: 30px;
+    line-height: 1.2;
+
+    text-align: left;
+
+}
+#escena3{
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+.escena3-bg{
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+#missionBtn{
+
+    position:absolute;
+
+    left:1%;
+    top:120px;
+
+    width:200px !important;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    transition:.25s;
+
+    z-index:40;
+
+    pointer-events:none;
+
+}
+
+#missionBtn.show{
+
+    opacity:1;
+
+
+    pointer-events:auto;
+
+}
+#missionBtn:hover{
+
+    transform:translateY(0) scale(1.05);
+
+}
+#rana{
+
+    width:260px;
+
+    left:300px;
+    top:240px;
+
+}
+#rana:hover{
+
+    transform:scale(1.08);
+
+}
+#lata{
+
+    width:260px;
+
+    left:680px;
+    top:240px;
+
+}
+#snoopy{
+
+    width:380px;
+
+    left:1100px;
+    top:190px;
+
+}
+.objeto{
+
+    position:absolute;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    user-select:none;
+
+}
+.bloqueado{
+
+    filter:grayscale(1) brightness(.45);
+
+    pointer-events:none;
+
+}
+@keyframes pop{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+.pop{
+
+    animation:pop .4s ease;
+
+}
+#ranaVideo{
+
+    position:absolute;
+
+    left:51%;
+    top:55%;
+
+    transform:translate(-50%,-50%);
+
+    width:610px;
+
+    z-index:10;
+
+}
+
+#ranaVideo.show{
+
+    display:block;
+
+}
+#libretaContenido{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:760px;
+    height:470px;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:15;
+
+}
+#textoCarta{
+
+    position:absolute;
+
+    left:75px;
+    top:40px;
+
+    width:250px;
+
+    font-size:23px;
+
+    line-height:1.5;
+
+    color:#111;
+
+    font-family:Georgia, serif;
+    text-align:justify;
+
+}
+#fotoCarta{
+
+    position:absolute;
+
+    right:50px;
+    top:100px;
+
+    width:220px;
+
+    opacity:0;
+
+    filter:drop-shadow(0 8px 15px rgba(0,0,0,.25));
+
+    transition:.45s;
+
+}
+#fotoCarta.show{
+
+    opacity:1;
+
+
+}
+#snoopyPanel{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.65);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.35s;
+
+    z-index:80;
+
+}
+
+#snoopyPanel.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+#snoopyVideo{
+
+    position:absolute;
+
+    width:640px;
+    height:360px;
+    bottom:250px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    z-index:82;
+
+}
+#rascaAqui{
+
+    position:absolute;
+
+    top:15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:220px;
+
+    pointer-events:none;
+
+    z-index:84;
+
+}
+#scratchCanvas{
+
+    position:absolute;
+
+    width:640px;
+    height:360px;
+     bottom:250px;
+
+    border-radius:20px;
+    
+    transition:.45s;
+
+    cursor:pointer;
+
+    z-index:83;
+
+}
+#flechaSnoopy{
+
+    position:absolute;
+
+    bottom:60px;
+
+    left:5%;
+
+    transform:translateX(-50%);
+
+    width:70px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.35s;
+
+    z-index:90;
+
+}
+
+#flechaSnoopy.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+    transition:.3s;
+
+}
+#parkerFinal{
+
+    position:absolute;
+
+    bottom:-15px;
+    right: -15px;
+
+    width:850px;
+
+    z-index:90;
+
+    opacity:0;
+    transform:translateY(20px);
+
+    transition:.35s;
+
+}
+
+#parkerFinal.show{
+
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+#parkerFinal.show{
+
+    opacity:1;
+
+}
+#parkerFinalText{
+
+    position:absolute;
+
+    width:400px;
+    height:85px;
+    top: 560px;
+    left: 800px;
+    padding:2px;
+
+    color:#fff;
+
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:20px;
+    font-weight:bold;
+
+    line-height:1.3;
+
+    text-align:center;
+
+    white-space:pre-line;
+
+    opacity:0;
+
+    z-index:95;
+
+    transition:.3s;
+
+}
+
+
+#parkerFinalText.show{
+
+    opacity:1;
+
+}
+#final{
+
+    position:relative;
+
+    width:100%;
+    overflow:hidden;
+
+}
+#videoFinal1,
+#videoFinal2,
+#videoFinal3{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    opacity:0;
+
+    transition:.4s;
+
+    z-index:10;
+
+}
+
+#videoFinal1.active,
+#videoFinal2.active,
+#videoFinal3.active{
+
+    opacity:1;
+
+}
+#dialogJulioFinal{
+
+    position:absolute;
+
+    left:50%;
+    bottom:40px;
+
+    transform:translateX(-50%);
+
+
+    z-index:20;
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+#dialogJulioFinal.show{
+
+    opacity:1;
+
+}
+
+#dialogJulioFinal img{
+
+    width:100%;
+    display:block;
+
+}
+#julioFinalText{
+
+    position:absolute;
+
+    top:120px;
+    left:80px;
+
+    width:600px;
+    height:70px;
+
+    color:white;
+
+    font-size:28px;
+
+    line-height:1.35;
+
+    font-family:"Trebuchet MS", Arial, sans-serif;
+
+    text-shadow:2px 2px 4px rgba(0,0,0,.8);
+
+    white-space:pre-line;
+
+    text-align:center;
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+#julioFinalText.show{
+
+    opacity:1;
+
+}
